@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch Âm Việt Nam & Báo Thức</title>
+  <meta name="description" content="Lịch Âm Việt Nam siêu nhanh, tiện lợi, báo thức ngày rằm, mùng một và ngày giỗ.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.jpg" type="image/jpeg">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="moon-logo-container">
+          <svg viewBox="0 0 100 100" class="logo-moon-svg">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="50%" cy="50%" r="40" fill="url(#glow)"/>
+            <path d="M50 20 A30 30 0 1 1 80 50 A24 24 0 1 0 50 20 Z" fill="#fbbf24" filter="drop-shadow(0 0 8px rgba(251, 191, 36, 0.6))"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Âm Lịch Việt</h1>
+          <span class="sub-brand">Lịch Mặt Trăng & Báo Thức Tâm Linh</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="about-btn" class="btn btn-secondary btn-icon" title="Giới thiệu & Bản quyền">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        </button>
+        <button id="today-btn" class="btn btn-secondary">Hôm Nay</button>
+        <button id="install-btn" class="btn btn-primary btn-icon" style="display: none;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 15.657l-4.243-4.243 1.415-1.414L11 11.828V4h2v7.828l1.828-1.828 1.415 1.414L12 15.657zM19 18H5v2h14v-2z"/></svg>
+          Tải App
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="app-main">
+      <!-- Left Panel: Calendar Grid & Controls -->
+      <section class="panel-left">
+        <div class="card calendar-card">
+          <!-- Calendar Controls -->
+          <div class="calendar-controls">
+            <div class="selector-group">
+              <button id="prev-month" class="btn btn-icon" title="Tháng trước">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>
+              </button>
+              
+              <div class="custom-select-wrapper">
+                <select id="month-select" class="custom-select"></select>
+              </div>
+              
+              <div class="custom-select-wrapper">
+                <select id="year-select" class="custom-select"></select>
+              </div>
+              
+              <button id="next-month" class="btn btn-icon" title="Tháng sau">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
+              </button>
+            </div>
+            
+            <div class="calendar-legend">
+              <span class="legend-item"><span class="legend-dot current"></span>Hôm nay</span>
+              <span class="legend-item"><span class="legend-dot ritual"></span>Ngày Vọng/Sóc (1, 15)</span>
+            </div>
+          </div>
+
+          <!-- Calendar Table -->
+          <div class="calendar-grid-container">
+            <div class="calendar-weekdays">
+              <div>CN</div>
+              <div>Thứ 2</div>
+              <div>Thứ 3</div>
+              <div>Thứ 4</div>
+              <div>Thứ 5</div>
+              <div>Thứ 6</div>
+              <div>Thứ 7</div>
+            </div>
+            <div id="calendar-days" class="calendar-days-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Day Details & Alarms -->
+      <section class="panel-right">
+        <!-- Day Info Card -->
+        <div id="day-detail-card" class="card day-detail-card">
+          <div class="detail-header">
+            <div class="detail-lunar-highlight">
+              <span class="lunar-day-number" id="detail-lunar-day">15</span>
+              <span class="lunar-month-label" id="detail-lunar-month">Tháng 8 (Nhuận)</span>
+            </div>
+            <div class="moon-phase-visual" id="detail-moon-phase">
+              <!-- Animated SVG Moon Phase will be rendered here -->
+            </div>
+          </div>
+
+          <div class="detail-body">
+            <div class="solar-date-badge" id="detail-solar-date">
+              Chủ Nhật, ngày 27 tháng 9 năm 2026
+            </div>
+            
+            <hr class="divider">
+
+            <div class="canchi-section">
+              <div class="canchi-item">
+                <span class="label">Ngày</span>
+                <span class="val" id="canchi-day">Mậu Thân</span>
+              </div>
+              <div class="canchi-item">
+                <span class="label">Tháng</span>
+                <span class="val" id="canchi-month">Tân Dậu</span>
+              </div>
+              <div class="canchi-item">
+                <span class="label">Năm</span>
+                <span class="val" id="canchi-year">Bính Ngọ</span>
+              </div>
+            </div>
+
+            <div class="auspicious-section">
+              <span class="label">Giờ Hoàng Đạo (Giờ Tốt):</span>
+              <div class="auspicious-tags" id="auspicious-hours">
+                <!-- Auspicious hour tags with times -->
+              </div>
+            </div>
+            
+            <div class="detail-actions">
+              <button id="add-alarm-quick-btn" class="btn btn-primary btn-block btn-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm-1-11H7v2h4v4h2v-4h4v-2h-4V7h-2v4z"/></svg>
+                Lập Nhắc Nhở Lịch Âm
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alarm Card -->
+        <div class="card alarm-card">
+          <div class="alarm-card-header">
+            <h2>Nhắc Nhở & Báo Thức</h2>
+            <button id="show-alarm-form-btn" class="btn btn-circle" title="Tạo nhắc nhở mới">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            </button>
+          </div>
+
+          <div class="alarm-list-container" id="alarm-list">
+            <!-- Dynamic alarm list -->
+            <div class="empty-state">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48" class="empty-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
+              <p>Chưa có nhắc nhở nào</p>
+              <span>Bạn có thể cài báo thức tự động lặp lại mỗi ngày Rằm, Mùng Một hàng tháng, hoặc một ngày giỗ chạp cụ thể.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Âm Lịch Việt. Thuật toán của Hồ Ngọc Đức. Thiết kế bởi Antigravity.</p>
+    </footer>
+  </div>
+
+  <!-- Add/Edit Alarm Modal Overlay -->
+  <div class="modal-overlay" id="alarm-modal">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3 id="modal-title">Tạo Nhắc Nhở Lịch Âm</h3>
+        <button id="close-modal-btn" class="btn btn-icon btn-close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <form id="alarm-form">
+        <div class="form-group">
+          <label for="alarm-label">Tên nhắc nhở / Sự kiện</label>
+          <input type="text" id="alarm-label" required placeholder="Ví dụ: Ăn chay ngày rằm, Giỗ Ông Bà, ..." class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="alarm-type">Tần suất lập lại</label>
+          <div class="custom-select-wrapper">
+            <select id="alarm-type" class="custom-select">
+              <option value="monthly-ritual">Hàng tháng (Mùng 1 & Rằm)</option>
+              <option value="monthly-specific">Hàng tháng (Ngày âm lịch tùy chọn)</option>
+              <option value="yearly">Hàng năm (Ngày & Tháng âm lịch - Đám giỗ, Tết)</option>
+              <option value="once">Một lần duy nhất (Vào ngày âm lịch cụ thể)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Date selectors based on frequency -->
+        <div class="date-selector-row" id="lunar-date-inputs">
+          <div class="form-group flex-1" id="lunar-day-group">
+            <label for="alarm-lunar-day">Ngày Âm Lịch</label>
+            <div class="custom-select-wrapper">
+              <select id="alarm-lunar-day" class="custom-select"></select>
+            </div>
+          </div>
+          <div class="form-group flex-1" id="lunar-month-group" style="display:none;">
+            <label for="alarm-lunar-month">Tháng Âm Lịch</label>
+            <div class="custom-select-wrapper">
+              <select id="alarm-lunar-month" class="custom-select"></select>
+            </div>
+          </div>
+          <div class="form-group flex-1" id="lunar-year-group" style="display:none;">
+            <label for="alarm-lunar-year">Năm Âm Lịch</label>
+            <div class="custom-select-wrapper">
+              <select id="alarm-lunar-year" class="custom-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="alarm-time">Giờ Báo Thức</label>
+            <input type="time" id="alarm-time" required value="08:00" class="form-control">
+          </div>
+          <div class="form-group flex-1">
+            <label for="alarm-sound">Kiểu Âm Thanh</label>
+            <div class="custom-select-wrapper">
+              <select id="alarm-sound" class="custom-select">
+                <option value="buddhist-bell">🔔 Tiếng Chuông Chùa thiền</option>
+                <option value="singing-bowl">🥣 Chuông xoay Tây Tạng</option>
+                <option value="clock-alarm">⏰ Báo thức reo cơ học</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-container">
+            <input type="checkbox" id="alarm-notify-system" checked>
+            <span class="checkmark"></span>
+            Gửi thông báo màn hình (Notification API)
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="preview-sound-btn" class="btn btn-secondary btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            Thử Chuông
+          </button>
+          <button type="submit" class="btn btn-primary">Lưu Nhắc Nhở</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Alarm Trigger Overlay -->
+  <div class="alarm-trigger-overlay" id="alarm-trigger-screen">
+    <div class="alarm-trigger-content">
+      <div class="alarm-bell-animation">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ringing-bell"><path d="M18 8A6 6 0 0 0 6 8v5.771l-2.312 2.313A1 1 0 0 0 4.4 18h15.2a1 1 0 0 0 .712-1.708l-2.3-2.308L18 13.77V8zm-6 14a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></svg>
+      </div>
+      <h2 id="trigger-label">Đến Giờ Nhắc Nhở!</h2>
+      <p id="trigger-lunar-date">Ngày 15 tháng 8 Âm Lịch (Cúng Rằm)</p>
+      <p class="trigger-time" id="trigger-time-display">08:00</p>
+      <button id="dismiss-alarm-btn" class="btn btn-primary btn-lg">Tắt Báo Thức / Xong</button>
+    </div>
+  </div>
+
+  <!-- About Modal Overlay -->
+  <div class="modal-overlay" id="about-modal">
+    <div class="modal-content card" style="max-width: 450px;">
+      <div class="modal-header">
+        <h3>Giới Thiệu & Bản Quyền</h3>
+        <button id="close-about-btn" class="btn btn-icon btn-close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="about-modal-body" style="font-size: 0.9rem; line-height: 1.6; display: flex; flex-direction: column; gap: 1rem;">
+        <p><strong>Lịch Âm Việt Nam & Báo Thức</strong> là ứng dụng mã nguồn mở gọn nhẹ, tối ưu hóa tốc độ tải trang và hoạt động ngoại tuyến (offline) hoàn toàn.</p>
+        
+        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 0.75rem; padding: 1rem;">
+          <p style="font-weight: 600; color: var(--gold-light); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            Tác giả Thuật toán:
+          </p>
+          <p>Dữ liệu và thuật toán quy đổi lịch Âm sang lịch Dương được phát triển dựa trên công trình nghiên cứu nổi tiếng (2004) của tác giả <strong>Hồ Ngọc Đức</strong> (Trường Đại học Leipzig, Đức).</p>
+        </div>
+
+        <p>Giao diện ứng dụng, hệ thống lập lịch nhắc nhở và bộ tổng hợp âm thanh chuông thiền định bằng Web Audio API được thiết kế và xây dựng bởi <strong>Antigravity (Gemini Code Assistant)</strong>.</p>
+        
+        <p style="color: var(--text-muted); font-size: 0.8rem;">Dự án phi thương mại. Bản quyền thuật toán gốc thuộc về tác giả Hồ Ngọc Đức.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load core calendar scripts -->
+  <script src="amlich-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
