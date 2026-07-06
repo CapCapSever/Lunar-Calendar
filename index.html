@@ -6,7 +6,7 @@
   <title>Lịch Âm Việt Nam & Báo Thức</title>
   <meta name="description" content="Lịch Âm Việt Nam siêu nhanh, tiện lợi, báo thức ngày rằm, mùng một và ngày giỗ.">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon-192.jpg" type="image/jpeg">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +74,10 @@
             
             <div class="calendar-legend">
               <span class="legend-item"><span class="legend-dot current"></span>Hôm nay</span>
-              <span class="legend-item"><span class="legend-dot ritual"></span>Ngày Vọng/Sóc (1, 15)</span>
+              <button id="toggle-ritual-btn" class="btn btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; border-radius: 0.5rem; gap: 0.35rem;" title="Bật/Tắt làm nổi bật ngày Rằm và Mùng Một">
+                <span class="legend-dot ritual"></span>
+                <span>Ngày đặc biệt</span>
+              </button>
             </div>
           </div>
 

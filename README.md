@@ -33,7 +33,7 @@ A Progressive Web App (PWA) focus on lightweight, high-performance, that display
 *   `app.js` - Application controller, alarm scheduler, Web Audio synthesizer, and `.ics` generation.
 *   `amlich-core.js` - Core solar/lunar conversion mathematics by Ho Ngoc Duc.
 *   `manifest.json` & `sw.js` - Configuration files for offline caching and PWA installs.
-*   `icon-192.jpg` & `icon-512.jpg` - High-quality lunar-themed app icons.
+*   `icons/icon-192.png` & `icons/icon-512.png` - High-quality lunar-themed app icons.
 
 ---
 

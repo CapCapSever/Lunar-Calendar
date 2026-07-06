@@ -4,6 +4,7 @@ let selectedMonth = new Date().getMonth() + 1; // 1-indexed
 let selectedDay = new Date().getDate(); // Solar day
 let alarms = [];
 let activeTriggeredAlarm = null;
+let highlightRitualDays = false;
 
 // Audio context state
 let audioCtx = null;
@@ -28,6 +29,7 @@ const canchiDay = document.getElementById('canchi-day');
 const canchiMonth = document.getElementById('canchi-month');
 const canchiYear = document.getElementById('canchi-year');
 const auspiciousHours = document.getElementById('auspicious-hours');
+const toggleRitualBtn = document.getElementById('toggle-ritual-btn');
 
 // Modal and Form elements
 const alarmModal = document.getElementById('alarm-modal');
@@ -91,6 +93,20 @@ window.addEventListener('DOMContentLoaded', () => {
 
 // Setup event listeners
 function setupEventListeners() {
+  toggleRitualBtn.addEventListener('click', () => {
+    highlightRitualDays = !highlightRitualDays;
+    if (highlightRitualDays) {
+      toggleRitualBtn.classList.add('active');
+      toggleRitualBtn.style.borderColor = 'var(--gold-light)';
+      toggleRitualBtn.style.background = 'rgba(245, 158, 11, 0.12)';
+    } else {
+      toggleRitualBtn.classList.remove('active');
+      toggleRitualBtn.style.borderColor = '';
+      toggleRitualBtn.style.background = '';
+    }
+    renderCalendar();
+  });
+
   monthSelect.addEventListener('change', (e) => {
     selectedMonth = parseInt(e.target.value);
     renderCalendar();
@@ -337,25 +353,28 @@ function createDayCell(solarDay, solarMonth, solarYear, lDate, isOtherMonth) {
     cell.classList.add('weekend-sat');
   }
 
-  // Highlight Lunar Day 1 and 15 (Ritual Days)
-  if (lDate.day === 1 || lDate.day === 15) {
+  // Highlight Lunar Day 1 and 15 (Ritual Days) only if enabled
+  if (highlightRitualDays && (lDate.day === 1 || lDate.day === 15)) {
     cell.classList.add('ritual-day');
   }
 
-  // Solar Date label
+  // Solar Date label (Day/Month format)
   const solarDiv = document.createElement('div');
   solarDiv.className = 'cell-solar';
-  solarDiv.textContent = solarDay;
+  solarDiv.textContent = `${solarDay}/${solarMonth}`;
   cell.appendChild(solarDiv);
 
   // Lunar Date label (show Month too if it's the 1st or if it's leap)
   const lunarDiv = document.createElement('div');
   lunarDiv.className = 'cell-lunar';
+  
+  let lunarText = '';
   if (lDate.day === 1) {
-    lunarDiv.textContent = `${lDate.day}/${lDate.month}${lDate.leap ? 'n' : ''}`;
+    lunarText = `${lDate.day}/${lDate.month}${lDate.leap ? 'n' : ''}`;
   } else {
-    lunarDiv.textContent = lDate.day;
+    lunarText = lDate.day;
   }
+  lunarDiv.textContent = lunarText;
   cell.appendChild(lunarDiv);
 
   // Event listener for click
@@ -841,7 +860,7 @@ function triggerAlarm(alarm, lDate) {
     if (Notification.permission === 'granted') {
       const options = {
         body: `Nhắc nhở Âm Lịch: ${alarm.label} - ${labelStr}`,
-        icon: 'icon-192.jpg',
+        icon: 'icons/icon-192.png',
         requireInteraction: true,
         tag: 'lunar-alarm'
       };

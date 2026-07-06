@@ -6,8 +6,8 @@ const ASSETS = [
   './app.js',
   './amlich-core.js',
   './manifest.json',
-  './icon-192.jpg',
-  './icon-512.jpg'
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {

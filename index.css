@@ -374,16 +374,25 @@ body {
 
 /* Cell Elements */
 .cell-solar {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-size: 0.725rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: auto;
+  text-align: center;
+  width: 100%;
+  opacity: 0.8;
 }
 
 .cell-lunar {
-  font-size: 0.75rem;
-  font-weight: 500;
-  align-self: flex-end;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.5rem;
+  font-weight: 700;
   color: var(--blue-lunar);
+  line-height: 1;
+  pointer-events: none;
 }
 
 /* Weekends */
